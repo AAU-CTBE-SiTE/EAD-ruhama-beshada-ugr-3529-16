@@ -34,8 +34,22 @@ public class App {
         }
     }
 
+    public static Student findStudent(int id) {
+        EntityManager em = getEntityManager();
+        try {
+            return em.find(Student.class, id);
+        } finally {
+            em.close();
+        }
+    }
+
     public static void main(String[] args) {
-        createStudent("Arya Stark", "Python");
+        Student s = findStudent(1);
+        if (s != null) {
+            System.out.println("Found: " + s.getName() + " - " + s.getTech());
+        } else {
+            System.out.println("No student with that id");
+        }
         emf.close();
     }
 }

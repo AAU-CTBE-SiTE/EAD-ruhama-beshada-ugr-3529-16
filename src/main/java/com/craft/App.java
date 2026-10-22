@@ -6,21 +6,36 @@ import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
 
 public class App {
-    public static void main(String[] args) {
+    private static final EntityManagerFactory emf =
+            Persistence.createEntityManagerFactory("studentPU");
+
+    public static EntityManager getEntityManager() {
+        return emf.createEntityManager();
+    }
+
+    public static void createStudent(String name, String tech) {
         Student student = new Student();
-        student.setName("John Snow");
-        student.setTech("Java");
+        student.setName(name);
+        student.setTech(tech);
 
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("studentPU");
-        EntityManager em = emf.createEntityManager();
+        EntityManager em = getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            em.persist(student);
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
 
-        EntityTransaction entityTransaction = em.getTransaction();
-
-        entityTransaction.begin();
-        em.persist(student);
-        entityTransaction.commit();
-
-        em.close();
+    public static void main(String[] args) {
+        createStudent("Arya Stark", "Python");
         emf.close();
     }
 }

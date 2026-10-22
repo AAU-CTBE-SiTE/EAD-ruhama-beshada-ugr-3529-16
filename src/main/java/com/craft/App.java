@@ -36,8 +36,18 @@ public class App {
         entityManager.close();
     }
 
+    public static void updateStudentNameAndTech(String newName, String newTech, int id) {
+        EntityManager entityManager = getEntityManager();
+        entityManager.getTransaction().begin();
+        Student student = entityManager.find(Student.class, id);
+        student.setName(newName);
+        student.setTech(newTech);
+        entityManager.getTransaction().commit();
+        entityManager.close();
+    }
+
     public static void main(String[] args) {
-        updateStudentName("Alemayehu", 2);
+        updateStudentNameAndTech("Alemayehu", "Hibernate", 2);
         System.out.println(getStudentById(2));
         emf.close();
     }

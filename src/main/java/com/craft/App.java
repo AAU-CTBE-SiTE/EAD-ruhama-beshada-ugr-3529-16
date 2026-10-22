@@ -46,9 +46,20 @@ public class App {
         entityManager.close();
     }
 
+    public static void deleteStudentById(int id) {
+        EntityManager entityManager = getEntityManager();
+        entityManager.getTransaction().begin();
+        Student student = entityManager.find(Student.class, id);
+        if (student != null) {
+            entityManager.remove(student);
+        }
+        entityManager.getTransaction().commit();
+        entityManager.close();
+    }
+
     public static void main(String[] args) {
-        updateStudentNameAndTech("Alemayehu", "Hibernate", 2);
-        System.out.println(getStudentById(2));
+        deleteStudentById(3);
+        System.out.println(getStudentById(3));
         emf.close();
     }
 }

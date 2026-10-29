@@ -10,7 +10,11 @@ public class App {
 
         Student student = context.getBean("student", Student.class);
 
-        student.getHello();
+        student.setId(101);
+        student.setName("John");
+        student.setAge(34);
+
+        student.getDetails();
 
     }
 }

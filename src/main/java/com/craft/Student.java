@@ -10,8 +10,12 @@ public class Student {
     private String name;
     private int age;
 
-    //    private String city;
-    //    private String country;
     private Address address;
 
+    public Student(int id, String name, int age, Address address) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.address = address;
+    }
 }

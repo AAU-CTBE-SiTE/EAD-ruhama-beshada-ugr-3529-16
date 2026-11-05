@@ -12,5 +12,8 @@ public class App {
 
         student.getDetails();
 
+        System.out.println("Student Name: " + student.getName());
+        System.out.println(student);
+
     }
 }

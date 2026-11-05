@@ -8,7 +8,11 @@ public class AppConfig {
 
     @Bean
     public Student student() {
-        return new Student();
+        Student student = new Student();
+        student.setId(101);
+        student.setName("John Doe");
+        student.setAge(20);
+        return student;
     }
 
 }

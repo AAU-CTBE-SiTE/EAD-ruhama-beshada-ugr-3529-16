@@ -12,4 +12,11 @@ public class Student {
 
     private Address address;
 
+    public Student(int id, String name, int age, Address address) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.address = address;
+        System.out.println("Student Parameterized Constructor Called");
+    }
 }

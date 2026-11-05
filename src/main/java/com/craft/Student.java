@@ -10,7 +10,6 @@ public class Student {
     private String name;
     private int age;
 
-    public void getDetails() {
-        System.out.println("Student Details " + this);
-    }
+    private Address address;
+
 }

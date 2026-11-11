@@ -4,6 +4,7 @@ import com.craft.model.Actor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -62,6 +63,23 @@ public class ActorController {
             if (actor.getId() == id) {
                 actor.setName(updatedActor.getName());
                 actor.setMovieName(updatedActor.getMovieName());
+                return ResponseEntity.ok(actor);
+            }
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
+
+    // PARTIAL UPDATE (changes only the fields that were sent)
+    @PatchMapping("/{id}")
+    public ResponseEntity<Actor> patchActor(@PathVariable int id, @RequestBody Actor partialActor) {
+        for (Actor actor : actors) {
+            if (actor.getId() == id) {
+                if (partialActor.getName() != null) {
+                    actor.setName(partialActor.getName());
+                }
+                if (partialActor.getMovieName() != null) {
+                    actor.setMovieName(partialActor.getMovieName());
+                }
                 return ResponseEntity.ok(actor);
             }
         }

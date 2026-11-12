@@ -1,5 +1,6 @@
 package com.craft.service;
 
+import com.craft.annotation.Audit;
 import com.craft.exception.ActorNotFoundException;
 import com.craft.exception.DuplicateActorException;
 import com.craft.model.Actor;
@@ -27,6 +28,7 @@ public class ActorService {
         return findActor(id);
     }
 
+    @Audit("Creating an actor")
     public Actor createActor(Actor newActor) {
         for (Actor actor : actors) {
             if (actor.getId() == newActor.getId()) {
@@ -37,6 +39,7 @@ public class ActorService {
         return newActor;
     }
 
+    @Audit("Replacing an actor")
     public Actor updateActor(int id, Actor updatedActor) {
         Actor actor = findActor(id);
         actor.setName(updatedActor.getName());
@@ -44,6 +47,7 @@ public class ActorService {
         return actor;
     }
 
+    @Audit("Partially updating an actor")
     public Actor patchActor(int id, Actor partialActor) {
         Actor actor = findActor(id);
         if (partialActor.getName() != null) {
@@ -55,6 +59,7 @@ public class ActorService {
         return actor;
     }
 
+    @Audit("Deleting an actor")
     public void deleteActor(int id) {
         boolean removed = actors.removeIf(actor -> actor.getId() == id);
         if (!removed) {
